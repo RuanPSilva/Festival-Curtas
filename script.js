@@ -73,11 +73,12 @@ var F=[
 ["📝","Melhor Roteiro",[["ÂMAGO",27],["INSUFICIENTE",8],["EM BUSCA DE SENTIDO",14],["CONTRA LUZ",16],["ENTRE NÓS: NADA!",24],["ATÉ QUANDO?",0],["NUNCA O BASTANTE.",3],["VERSÕES",9],["QUIMERA",13],["MENTE RECOMENDADA.",7],["RUÍDO BRANCO",1]]],
 ["📸","Melhor Fotografia",[["ÂMAGO",27],["EM BUSCA DE SENTIDO",14],["CONTRA LUZ",16],["ENTRE NÓS: NADA!",24],["NUNCA O BASTANTE.",3],["VITRINE",31],["VERSÕES",9]]],
 ["🎵","Melhor Trilha Sonora",[["CONTRA LUZ!!!",16],["MENTE RECOMENDADA",7],["ÂMAGO",27],["VIVER OU SOBREVIVER",20],["VERSÕES",9]]],
-["🎭","Melhor Ator / Melhor Atriz",[["ÂMAGO",27],["INSUFICIENTE",8],["CONTRA LUZ!!!",16],["VITRINE",31],["MENTE RECOMENDADA",7],["A DESCONEXÃO DA VIDA.",25]]],
+["🎭","Melhor Ator",[["ÂMAGO",27],["INSUFICIENTE",8],["CONTRA LUZ!!!",16],["VITRINE",31],["MENTE RECOMENDADA",7],["A DESCONEXÃO DA VIDA.",25]]],
+["🎭","Melhor Atriz",[["Em busca de sentido",14],["INSUFICIENTE",8],["CONTRA LUZ!!!",16],["VITRINE",31],["MENTE RECOMENDADA",7]]],
 ["🏆","Melhor Curta-Metragem – Júri Popular",[["ÂMAGO",27],["INSUFICIENTE",8],["CONTRA LUZ",16],["EM BUSCA DE SENTIDO",14],["VIDAS EDITADAS",19],["VIVER OU SOBREVIVER",20],["ENTRE NÓS: NADA!",24]],1]];
 
 /* Todos os 33 curtas concorrem ao Júri Popular. */
-AW[5][2] = F.map(function (f, i) { return [f[0].toUpperCase(), i]; });
+AW[6][2] = F.map(function (f, i) { return [f[0].toUpperCase(), i]; });
 
 var APURACAO_MANUAL = window.APURACAO_MANUAL || {};
 var VENCEDORES_MANUAIS = window.VENCEDORES_MANUAIS || {};
@@ -157,7 +158,7 @@ function renderCategoryCards() {
   if (!grid) return;
   var html = "";
   AW.forEach(function (category, categoryIndex) {
-    var isPopular = categoryIndex === 5;
+    var isPopular = categoryIndex === 6;
     html += '<article class="cc rv' + (isPopular ? ' jj' : '') + '">' +
       '<div class="ch"><span class="no">0' + (categoryIndex + 1) + '</span>' +
       '<span class="ic">' + category[0] + '</span><div><h3>' + escapeHtml(category[1]) +
@@ -250,11 +251,12 @@ function findMovieByTitle(title) {
   return F.findIndex(function (film) { return film[0].toLocaleLowerCase("pt-BR") === normalized; });
 }
 function ceremonyWinner(categoryIndex) {
-  if (categoryIndex === 5) {
+  if (categoryIndex === 6) {
     var results = getPopularResults();
-    if (!results.length) return { indexes: [], votes: null };
-    var highest = results[0].votes;
-    return { indexes: results.filter(function (item) { return item.votes === highest; }).map(function (item) { return item.index; }), votes: highest };
+    if (results.length) {
+      var highest = results[0].votes;
+      return { indexes: results.filter(function (item) { return item.votes === highest; }).map(function (item) { return item.index; }), votes: highest };
+    }
   }
   var title = VENCEDORES_MANUAIS[AW[categoryIndex][1]];
   var movieIndex = findMovieByTitle(title);
@@ -274,7 +276,7 @@ function drawCeremony() {
   if (!target) return;
   var category = AW[ci];
   if (!category) return;
-  var isPopular = ci === 5;
+  var isPopular = ci === 6;
   var nominees = category[2];
   if (ph === 0) {
     target.innerHTML = '<div class="k">Categoria ' + (ci + 1) + ' de ' + AW.length + '</div><h2>' +
@@ -301,7 +303,7 @@ function drawCeremony() {
       result.indexes.map(function (index) {
         return '<img src="' + IMG[index] + '" alt="Cartaz de ' + escapeHtml(F[index][0]) + '"><div><h1>' +
           escapeHtml(F[index][0]) + '</h1>' + (result.votes !== null ? '<p class="cer-winner-count">' + result.votes +
-            ' voto(s)</p>' : '<p class="tema">Vencedor cadastrado manualmente</p>') + '</div>';
+            ' voto(s)</p>' : '<p class="tema"></p>') + '</div>';
       }).join("") + '</div>' + (result.indexes.length > 1 ? '<p class="tema">Empate na apuração.</p>' : '') +
       '<button class="btn g" type="button" onclick="nextCeremonyStep()">' +
       (ci < AW.length - 1 ? 'PRÓXIMA CATEGORIA ▶' : 'ENCERRAR 🏆') + '</button>';

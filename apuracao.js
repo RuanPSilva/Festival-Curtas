@@ -56,9 +56,11 @@ Preencha com o título exato do curta vencedor nas categorias julgadas.
 Deixe "" enquanto o resultado ainda não tiver sido definido.
 */
 window.VENCEDORES_MANUAIS = {
-  "Melhor Direção": "",
-  "Melhor Roteiro": "",
-  "Melhor Fotografia": "",
-  "Melhor Trilha Sonora": "",
-  "Melhor Ator / Melhor Atriz": "",
+  "Melhor Direção": "Insuficiente",
+  "Melhor Roteiro": "Âmago",
+  "Melhor Fotografia": "Em busca de sentido",
+  "Melhor Trilha Sonora": "Contra luz",
+  "Melhor Ator": "Quimera",
+  "Melhor Atriz": "Contra luz",
+  "Melhor Curta-Metragem – Júri Popular": "Âmago",
 };
