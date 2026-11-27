@@ -60,7 +60,7 @@ window.VENCEDORES_MANUAIS = {
   "Melhor Roteiro": "Âmago",
   "Melhor Fotografia": "Em busca de sentido",
   "Melhor Trilha Sonora": "Contra luz",
-  "Melhor Ator": "Quimera",
+  "Melhor Ator": "A desconexão da vida",
   "Melhor Atriz": "Contra luz",
   "Melhor Curta-Metragem – Júri Popular": "Âmago",
 };
